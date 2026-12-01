@@ -32,7 +32,12 @@ public class ProjectileAbility : UsableAbility
         {
             _meleeAttack.OnAttackSwing.AddListener(FireProjectiles);
 
-            yield return StartCoroutine(_meleeAttack.PerformAttack(_meleeAttackData));
+            _meleeAttack.PerformAttack(_meleeAttackData);
+            while (_meleeAttack.IsAttacking)
+            {
+                yield return null;
+            }
+            //yield return StartCoroutine(_meleeAttack.Attack(_meleeAttackData));
 
             if (_meleeAttack.OnAttackSwing != null)
             {

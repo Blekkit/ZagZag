@@ -56,13 +56,24 @@ public class Move : MonoBehaviour
         StopCoroutine(ScateMovementLoop());
     }
 
+    public void StopScate()
+    {
+        ScateData data = new ScateData();
+        StopCoroutine(Scate(data));
+    }
+
     public float GetCurrentMoveSpeed()
     {
         return _currentMoveSpeed;
     }
     #endregion
 
-    public IEnumerator Scate(ScateData data)
+    public void PerformScate(ScateData data)
+    {
+        StartCoroutine(Scate(data));
+    }
+
+    private IEnumerator Scate(ScateData data)
     {
         float scateTimer = 0;
         float turnAngle = 0;
@@ -91,19 +102,19 @@ public class Move : MonoBehaviour
         _canMove = true;
     }
 
-    public IEnumerator ScateMovementLoop()
+    public void StartScateLoop()
+    {
+        _isMoving = true;
+        StartCoroutine(ScateMovementLoop());
+    }
+
+    private IEnumerator ScateMovementLoop()
     {
         while (_isMoving)
         {
             yield return StartCoroutine(Scate(_scateData));
             yield return new WaitForSeconds(_timeBetweenScates);
         }
-    }
-
-    public void StartScateLoop()
-    {
-        _isMoving = true;
-        StartCoroutine(ScateMovementLoop());
     }
 
     private void Update()

@@ -21,14 +21,13 @@ public class JesterUlt : UsableAbility
     [Header("References")]
     [SerializeField] private MeleeAttack _attack;
     [SerializeField] private GameObject _hitboxIndicator;
-    [SerializeField] private Transform _idicatorParent;
+    [SerializeField] private Transform _indicatorParent;
     [SerializeField] private Move _characterMovement;
 
     private MeleeAttackData _attackData;
 
     public override IEnumerator UseAbility(Vector3 targetPosition)
     {
-        //IsUsingAbility = true;
         _isHoldingButton = true;
 
         float chargeTimer = 0f;
@@ -45,7 +44,7 @@ public class JesterUlt : UsableAbility
             chargeRatio = Mathf.Clamp01(chargeTimer / _chargingTime);
             currentDamage = Mathf.Lerp(_minDamage, _maxDamage, chargeRatio);
             currentRadius = Mathf.Lerp(_minRadius, _maxRadius, chargeRatio);
-            _idicatorParent.localScale = new Vector3(currentRadius, 1, currentRadius);
+            _indicatorParent.localScale = new Vector3(currentRadius, 1, currentRadius);
             chargeTimer += Time.deltaTime;
             yield return null;
         }
@@ -54,11 +53,13 @@ public class JesterUlt : UsableAbility
         _attackData.Damage = (int)currentDamage;
         _attackData.HitboxScale = new Vector2(currentRadius, currentRadius);
         _hitboxIndicator.SetActive(false);
-        yield return StartCoroutine(_attack.PerformAttack(_attackData));
-
-        //_hitboxIndicator.transform.localScale = new Vector3(1, 1, 1);
+        _attack.PerformAttack(_attackData);
+        while (_attack.IsAttacking)
+        {
+            yield return null;
+        }
+        
         _characterMovement.ResetSpeed();
-        //IsUsingAbility = false;
     }
 
     private void Start()

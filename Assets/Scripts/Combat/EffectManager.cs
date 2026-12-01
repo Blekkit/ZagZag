@@ -23,7 +23,7 @@ public class EffectManager : MonoBehaviour
 
         if (data.EffectType == EEffect.scating)
         {
-            StartCoroutine(_entityMovement.Scate(data.ScateData));
+            _entityMovement.PerformScate(data.ScateData);
             yield break;
         }
 
@@ -34,7 +34,7 @@ public class EffectManager : MonoBehaviour
         while(effectTimer <= data.EffectDuration)
         {
             effectTimer += Time.deltaTime;
-            Debug.Log(effectTimer);
+            //Debug.Log(effectTimer);
             if (data.EffectTickRate % effectTimer == 0)
             {
                 OnEffectTick(data);

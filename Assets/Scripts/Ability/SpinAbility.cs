@@ -16,8 +16,10 @@ public class SpinAbility : UsableAbility
     {
         float spinAngle = 0f;
         float spinTimer = 0f;
+        bool test = false;
 
-        StartCoroutine(_meleeAttack.PerformAttack(_attackData));
+        _meleeAttack.PerformAttack(_attackData);
+        //StartCoroutine(_meleeAttack.Attack(_attackData, test));
 
         while (spinTimer < _attackData.ActiveTime)
         {
