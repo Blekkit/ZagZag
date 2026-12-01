@@ -8842,8 +8842,8 @@ MonoBehaviour:
   _rotation: {fileID: 1350147116}
   _abilities:
   - {fileID: 1350147123}
+  - {fileID: 1350147131}
   - {fileID: 1350147126}
-  - {fileID: 0}
   _ability1Timer: {fileID: 11400000, guid: cbd26af2a05fa784ebd0f9c1a6db4028, type: 2}
   _ability2Timer: {fileID: 11400000, guid: 169b014b5ecbe574db37b0c9a3492a48, type: 2}
   _ability3Timer: {fileID: 11400000, guid: c1982418281c7fc46bc558f902d408f0, type: 2}
@@ -8978,6 +8978,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KnightDash
   AbilityName: Scating Dash
   AbilityCooldown: 5
+  _chargingScateData:
+    ScateTime: 100
+    ScateSpeed: 0.3
+    TurnAngle: 0
+    SpeedLossRate: 0.2
+  _dashScateData:
+    ScateTime: 0
+    ScateSpeed: 0
+    TurnAngle: 0
+    SpeedLossRate: 0
+  _minChargeTime: 0.5
   _minDamage: 0
   _maxDamage: 1
   _minLength: 2
