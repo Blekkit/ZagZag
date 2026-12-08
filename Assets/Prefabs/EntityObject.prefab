@@ -242,6 +242,7 @@ GameObject:
   - component: {fileID: 2652970625725114407}
   - component: {fileID: 7475703348057934196}
   - component: {fileID: -1190175083204469825}
+  - component: {fileID: -3004761477581234945}
   m_Layer: 8
   m_Name: EntityObject
   m_TagString: Untagged
@@ -355,6 +356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectManager
   _entityMovement: {fileID: 7475703348057934196}
+  _entitiyScating: {fileID: -3004761477581234945}
   _entityHealth: {fileID: -7351418321635416727}
   _entityMinSlowedSpeed: 0.1
 --- !u!114 &7475703348057934196
@@ -370,14 +372,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Move
   _baseMoveSpeed: 3
-  _isUsingScateMovement: 0
-  _timeBetweenScates: 0.3
-  _rotationAngleRounding: 0.1
-  _scateData:
-    ScateTime: 0
-    ScateSpeed: 0
-    TurnAngle: 0
-    SpeedLossRate: 0
   _playerRB: {fileID: 5933053254739747447}
   _charRotation: {fileID: -1190175083204469825}
 --- !u!114 &-1190175083204469825
@@ -395,6 +389,28 @@ MonoBehaviour:
   _torsoTransform: {fileID: 3751794487182680363}
   _legsTransform: {fileID: 3751794487182680363}
   _weaponTransform: {fileID: 3751794487182680363}
+--- !u!114 &-3004761477581234945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4899484233291334946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913d9508919c764ea5ca898ccc362c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scating
+  _charRotation: {fileID: -1190175083204469825}
+  _playerRB: {fileID: 5933053254739747447}
+  _isUsingScateMovement: 0
+  _scateData:
+    ScateTime: 0
+    ScateSpeed: 0
+    TurnAngle: 0
+    SpeedLossRate: 0
+  _timeBetweenScates: 0
+  _rotationAngleRounding: 0.1
 --- !u!1 &9093699963960727838
 GameObject:
   m_ObjectHideFlags: 0

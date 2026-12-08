@@ -8,21 +8,20 @@ public class Move : MonoBehaviour
     [SerializeField] private float _baseMoveSpeed = 5f;
 
     [Header("Skating Settings")]
-    [SerializeField] public bool _isUsingScateMovement = false;
-    [SerializeField] private float _timeBetweenScates = 0.3f;
-    [SerializeField] private float _rotationAngleRounding = 0.1f;
-    [SerializeField] private ScateData _scateData;
+    //[SerializeField] public bool _isUsingScateMovement = false;
+    //[SerializeField] private float _timeBetweenScates = 0.3f;
+    //[SerializeField] private float _rotationAngleRounding = 0.1f;
+    ///[SerializeField] private ScateData _scateData;
 
     [Header("References")]
     [SerializeField] private Rigidbody _playerRB;
     [SerializeField] private CharacterRotation _charRotation;
 
-    public bool IsUsingScateMovement => _isUsingScateMovement;
+    //public bool IsUsingScateMovement => _isUsingScateMovement;
 
     private Vector2 _moveInput;
     private float _currentMoveSpeed;
     private bool _canMove = true;
-    private bool _isMoving = false;
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -50,11 +49,17 @@ public class Move : MonoBehaviour
         _currentMoveSpeed = _baseMoveSpeed;
     }
 
-    public void StopScateMovement()
-    {
-        _isMoving = false;
-        StopCoroutine(ScateMovementLoop());
-    }
+    //public void StopScateMovement()
+    //{
+    //    _isMoving = false;
+    //    StopCoroutine(ScateMovementLoop());
+    //}
+
+    //public void StopScate()
+    //{
+    //    ScateData data = new ScateData();
+    //    StopCoroutine(Scate(data));
+    //}
 
     public float GetCurrentMoveSpeed()
     {
@@ -62,53 +67,75 @@ public class Move : MonoBehaviour
     }
     #endregion
 
-    public IEnumerator Scate(ScateData data)
+    public void SetCanMove(bool canMove)
     {
-        float scateTimer = 0;
-        float turnAngle = 0;
-        float scateSpeed = data.ScateSpeed;
-        _canMove = false;
-        while (scateTimer <= data.ScateTime)
-        {
-            scateTimer += Time.deltaTime;
-
-            //apply force
-            Vector3 forward = _charRotation.GetBodyPartForward(EPlayerBodyPart.legs);
-            _playerRB.linearVelocity = forward * scateSpeed;
-            scateSpeed -= data.SpeedLossRate * Time.deltaTime;
-
-            //rotate player
-            Vector3 moveInput = new Vector3(_moveInput.x, 0, _moveInput.y);
-            turnAngle = Vector3.SignedAngle(forward, moveInput, Vector3.up);
-            if (turnAngle <= _rotationAngleRounding && turnAngle >= -_rotationAngleRounding) 
-                turnAngle = 0;
-            turnAngle *= data.TurnAngle;
-
-            _charRotation.RotateBodyPart(turnAngle * Time.deltaTime, EPlayerBodyPart.legs);
-            yield return null;
-        }
-
-        _canMove = true;
+        _canMove = canMove;
     }
 
-    public IEnumerator ScateMovementLoop()
+    public void SetCanMove(bool canMove, float duration)
     {
-        while (_isMoving)
-        {
-            yield return StartCoroutine(Scate(_scateData));
-            yield return new WaitForSeconds(_timeBetweenScates);
-        }
+        SetCanMove(canMove);
+        StartCoroutine(MovementToggleDuration(!canMove, duration));
     }
 
-    public void StartScateLoop()
+    private IEnumerator MovementToggleDuration(bool canMoveAfter,  float duration)
     {
-        _isMoving = true;
-        StartCoroutine(ScateMovementLoop());
+        yield return new WaitForSeconds(duration);
+        SetCanMove(canMoveAfter);
     }
+
+    //public void PerformScate(ScateData data)
+    //{
+    //    StartCoroutine(Scate(data));
+    //}
+
+    //private IEnumerator Scate(ScateData data)
+    //{
+    //    float scateTimer = 0;
+    //    float turnAngle = 0;
+    //    float scateSpeed = data.ScateSpeed;
+    //    _canMove = false;
+    //    while (scateTimer <= data.ScateTime)
+    //    {
+    //        scateTimer += Time.deltaTime;
+
+    //        //apply force
+    //        Vector3 forward = _charRotation.GetBodyPartForward(EPlayerBodyPart.legs);
+    //        _playerRB.linearVelocity = forward * scateSpeed;
+    //        scateSpeed -= data.SpeedLossRate * Time.deltaTime;
+
+    //        //rotate player
+    //        Vector3 moveInput = new Vector3(_moveInput.x, 0, _moveInput.y);
+    //        turnAngle = Vector3.SignedAngle(forward, moveInput, Vector3.up);
+    //        if (turnAngle <= _rotationAngleRounding && turnAngle >= -_rotationAngleRounding) 
+    //            turnAngle = 0;
+    //        turnAngle *= data.TurnAngle;
+
+    //        _charRotation.RotateBodyPart(turnAngle * Time.deltaTime, EPlayerBodyPart.legs);
+    //        yield return null;
+    //    }
+
+    //    _canMove = true;
+    //}
+
+    //public void StartScateLoop()
+    //{
+    //    _isMoving = true;
+    //    StartCoroutine(ScateMovementLoop());
+    //}
+
+    //private IEnumerator ScateMovementLoop()
+    //{
+    //    while (_isMoving)
+    //    {
+    //        yield return StartCoroutine(Scate(_scateData));
+    //        yield return new WaitForSeconds(_timeBetweenScates);
+    //    }
+    //}
 
     private void Update()
     {
-        if (!_isUsingScateMovement && _canMove)
+        if (_canMove)
         {
             //movement
             Vector3 move = new Vector3(_moveInput.x, 0f, _moveInput.y) * _currentMoveSpeed * Time.deltaTime;
