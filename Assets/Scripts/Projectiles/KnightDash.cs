@@ -12,7 +12,7 @@ public class KnightDash : UsableAbility
     [SerializeField] private float _minLength;
     [SerializeField] private float _maxLength;
     [SerializeField] private float _chargingTime;
-    [SerializeField] private float _chargeMoveSpeed = 0.1f;
+    //[SerializeField] private float _chargeMoveSpeed = 0.1f;
 
     [Header("Dash Settings")]
     [SerializeField] private float _windupTime;
@@ -21,20 +21,25 @@ public class KnightDash : UsableAbility
     [SerializeField] private EHitboxShape _hitboxShape = EHitboxShape.square;
     [SerializeField] private Vector3 _hitboxPositionOffset = Vector3.zero;
     [SerializeField] private float _knockback;
+    [SerializeField] private MeleeAttackData _attackData;
 
     [Header("References")]
     [SerializeField] private GameObject _hitboxIndicator;
     [SerializeField] private Transform _indicatorParent;
     [SerializeField] private MeleeAttack _attack;
-    [SerializeField] private Move _characterMovement;
+    [SerializeField] private Scating _characterScating;
+    [SerializeField] private CharacterRotation _rotation;
 
-    private MeleeAttackData _attackData;
 
     public override IEnumerator UseAbility(Vector3 targetPosition)
     {
-        _characterMovement.StopScateMovement();
-        _characterMovement.PerformScate(_chargingScateData);
+        _isHoldingButton = true;
+        _characterScating.StopScateLoop();
+        _characterScating.StopScate();
+        Vector3 targetDirection = targetPosition - transform.position;
+        _rotation.RotateBodyPart(targetDirection, EPlayerBodyPart.legs);
         _hitboxIndicator.SetActive(true);
+
         float chargeRatio = 0;
         float chargeTimer = 0;
         float currentDamage = 0;
@@ -56,6 +61,7 @@ public class KnightDash : UsableAbility
             Debug.LogError($"Knight dash speed is set to 0. Dash Movespeed cannot be 0.");
             yield break;
         }
+
         float activeTime = currentLength / _dashScateData.ScateSpeed;
         _dashScateData.ScateTime = activeTime;
         _attackData.ActiveTime = activeTime;
@@ -63,16 +69,18 @@ public class KnightDash : UsableAbility
 
         //dash
         _attack.PerformAttack(_attackData);
-        _characterMovement.StopScate();
-        _characterMovement.PerformScate(_dashScateData);
+        _hitboxIndicator.SetActive(false);
+        _characterScating.PerformScate(_dashScateData);
+        yield return new WaitForSeconds(_dashScateData.ScateTime);
+        _characterScating.StartScateLoop();
     }
 
-    private void Awake()
-    {
-        _attackData = new MeleeAttackData();
-        _attackData.HitboxShape = _hitboxShape;
-        _attackData.WindupTime = _windupTime;
-        _attackData.WinddownTime = _cooldownTime;
-        _attackData.AttackPositionOffset = _hitboxPositionOffset;
-    }
+    //private void Awake()
+    //{
+    //    _attackData = new MeleeAttackData();
+    //    _attackData.HitboxShape = _hitboxShape;
+    //    _attackData.WindupTime = _windupTime;
+    //    _attackData.WinddownTime = _cooldownTime;
+    //    _attackData.AttackPositionOffset = _hitboxPositionOffset;
+    //}
 }

@@ -71,7 +71,6 @@ public class BasicAttack : MonoBehaviour
         {
             yield return new WaitForSeconds(_meleeData.AttackCooldown);
             GetMouseDirection();
-            bool test = false;
             _meleeAttack.PerformAttack(_meleeData);
             while (_meleeAttack.IsAttacking)
             {

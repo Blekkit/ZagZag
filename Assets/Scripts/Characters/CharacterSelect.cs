@@ -15,7 +15,8 @@ public class CharacterSelect : MonoBehaviour
 
     public void SelectPlayer(int id)
     {
-        Move playerMovement = null;
+        //Move playerMovement = null;
+        Scating playerScate = null;
 
         for (int i = 0; i < _players.Count; i++)
         {
@@ -27,7 +28,8 @@ public class CharacterSelect : MonoBehaviour
             {
                 _playerTF = _players[i].transform;
                 _players[i].TryGetComponent<BasicAttack>(out _playerBasicAttack);
-                _players[i].TryGetComponent<Move>(out playerMovement);
+                //_players[i].TryGetComponent<Move>(out playerMovement);
+                _players[i].TryGetComponent<Scating>(out playerScate);
             }
         }
 
@@ -45,8 +47,11 @@ public class CharacterSelect : MonoBehaviour
         if (_playerBasicAttack != null)
             _playerBasicAttack.StartBasicAttacks();
 
-        if (playerMovement != null && playerMovement.IsUsingScateMovement)
-            playerMovement.StartScateLoop();
+        if (playerScate != null && playerScate.IsUsingScateMovement)
+            playerScate.StartScateLoop();
+
+        //if (playerMovement != null && playerMovement.IsUsingScateMovement)
+        //    playerMovement.StartScateLoop();
     }
 
     //private void Start()

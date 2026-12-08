@@ -4,6 +4,7 @@ using UnityEngine;
 public class EffectManager : MonoBehaviour
 {
     [SerializeField] private Move _entityMovement;
+    [SerializeField] private Scating _entitiyScating;
     [SerializeField] private Health _entityHealth;
     [SerializeField] private float _entityMinSlowedSpeed = 0.1f;
 
@@ -23,7 +24,8 @@ public class EffectManager : MonoBehaviour
 
         if (data.EffectType == EEffect.scating)
         {
-            _entityMovement.PerformScate(data.ScateData);
+            _entitiyScating.PerformScate(data.ScateData);
+            _entityMovement.SetCanMove(false, data.ScateData.ScateTime);
             yield break;
         }
 
