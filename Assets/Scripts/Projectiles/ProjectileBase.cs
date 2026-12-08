@@ -31,11 +31,25 @@ public abstract class ProjectileBase : PoolableObject
             yield return null;
         }
 
+        OnLifeTimeEnd();
         Destroy();
     }
 
+    #region EventCalls
+    protected virtual void OnProjectileDestroyed() { }
+
+    protected virtual void OnTargetHit() { }
+
+    protected virtual void OnFinalHit() { }
+
+    protected virtual void OnLifeTimeEnd() { }
+
+    protected virtual void OnEnvironmentHit() { }
+    #endregion
+
     private void Destroy()
     {
+        OnProjectileDestroyed();
         StopAllCoroutines();
         ReturnToPool();
     }
@@ -51,6 +65,7 @@ public abstract class ProjectileBase : PoolableObject
         //wall colision
         if (collider.gameObject.CompareTag("Environment"))
         {
+            OnEnvironmentHit();
             Destroy();
             return;
         }
@@ -59,7 +74,6 @@ public abstract class ProjectileBase : PoolableObject
         if (collider.gameObject.TryGetComponent<EffectManager>(out EffectManager effectManager))
         {
             effectManager.StartEffect(_projectileData.EffectData);
-            //StartCoroutine(effectManager.ApplyEffect(_projectileData.EffectData));
         }
 
         //damage
@@ -67,8 +81,11 @@ public abstract class ProjectileBase : PoolableObject
         {
             targetHealth.TakeDamage(_projectileData.Damage);
 
+            OnTargetHit();
+
             if (_projectileData.PierceAmount <= 0)
             {
+                OnFinalHit();
                 Destroy();
             }
             else
