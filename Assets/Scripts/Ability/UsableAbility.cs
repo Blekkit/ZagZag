@@ -3,9 +3,10 @@ using UnityEngine;
 
 public abstract class UsableAbility : MonoBehaviour
 {
-    [SerializeField] private int AbilityCooldown;
+    [Header("Ability Base Settings")]
+    public string AbilityName;
 
-    public bool _isUsingAbility {  get; protected set; }
+    [SerializeField] private int AbilityCooldown;
 
     protected bool _isHoldingButton = false;
 

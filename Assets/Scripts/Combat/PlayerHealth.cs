@@ -24,13 +24,18 @@ public class PlayerHealth : MonoBehaviour
             _pauseManager.PauseGame();
         }
         else
-            StartCoroutine(DoInvulnTime());
+            StartCoroutine(DoInvulnTime(_invulnTime));
     }
 
-    private IEnumerator DoInvulnTime()
+    public void MakeInvulnerable(float time)
+    {
+        StartCoroutine(DoInvulnTime(time));
+    }
+
+    private IEnumerator DoInvulnTime(float time)
     {
         CanBeDamaged = false;
-        yield return new WaitForSeconds(_invulnTime);
+        yield return new WaitForSeconds(time);
         CanBeDamaged = true;
     }
 

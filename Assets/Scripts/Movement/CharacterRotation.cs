@@ -2,28 +2,59 @@ using UnityEngine;
 
 public class CharacterRotation : MonoBehaviour
 {
-    private Transform _tf;
+    [SerializeField] private Transform _torsoTransform;
+    [SerializeField] private Transform _legsTransform;
+    [SerializeField] private Transform _weaponTransform;
 
-    public void Rotate(float rotationYAngle)
+    /// <summary>
+    /// Rotates a body part by an angle around the Y-axis.
+    /// </summary>
+    /// <param name="rotationYAngle">the y rotation angle</param>
+    /// <param name="bodyPart">the body part to rotate</param>
+    public void RotateBodyPart(float rotationYAngle, EPlayerBodyPart bodyPart)
     {
-        _tf.Rotate(0, rotationYAngle, 0);
+        Transform targetTransform = GetTransformByBodyPart(bodyPart);
+        targetTransform.Rotate(0, rotationYAngle, 0);
     }
 
-    public void Rotate(Vector3 lookDirection)
+    /// <summary>
+    /// rotates a body part to look in a direction
+    /// </summary>
+    /// <param name="lookDirection">the direction to look in</param>
+    /// <param name="bodyPart">the body part to rotate</param>
+    public void RotateBodyPart(Vector3 lookDirection, EPlayerBodyPart bodyPart)
     {
-        //Vector3 lookVector = new Vector3(lookDirection.x, 0, lookDirection.y);
+        Transform targetTransform = GetTransformByBodyPart(bodyPart);
         lookDirection.y = 0;
-        transform.rotation = Quaternion.LookRotation(lookDirection);
+        targetTransform.rotation = Quaternion.LookRotation(lookDirection);
     }
 
-    public void LookAt(Vector3 lookAtPosition)
+    public Vector3 GetBodyPartForward(EPlayerBodyPart bodyPart)
     {
-        lookAtPosition.y = 1;
-        _tf.LookAt(lookAtPosition);
+        Transform targetTransform = GetTransformByBodyPart(bodyPart);
+        Vector3 forward = targetTransform.forward;
+        return forward;
     }
 
-    private void Start()
+    //public void LookAt(Vector3 lookAtPosition)
+    //{
+    //    lookAtPosition.y = 1;
+    //    _torsoTransform.LookAt(lookAtPosition);
+    //}
+
+    /// <summary>
+    /// gets the transform of the specified body part
+    /// </summary>
+    /// <param name="bodyPart">the body part to get the transform of</param>
+    /// <returns>the transform of the specified body part</returns>
+    private Transform GetTransformByBodyPart(EPlayerBodyPart bodyPart)
     {
-        _tf = transform;
+        return bodyPart switch
+        {
+            EPlayerBodyPart.legs => _legsTransform,
+            EPlayerBodyPart.torso => _torsoTransform,
+            EPlayerBodyPart.weapon => _weaponTransform,
+            _ => _legsTransform,
+        };
     }
 }

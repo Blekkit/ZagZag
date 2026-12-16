@@ -21,7 +21,7 @@ public class BasicAttack : MonoBehaviour
     [Header("Other References")]
     [SerializeField] private MousePosition _mousePosProvider;
     [SerializeField] private CharacterRotation _charRotation;
-    [SerializeField] private Transform _transform;
+    [SerializeField] private Transform _playerCenterTransform;
 
     private bool _isAttacking = true;
 
@@ -60,8 +60,8 @@ public class BasicAttack : MonoBehaviour
 
     private Vector3 GetMouseDirection()
     {
-        Vector3 mouseDirection = _mousePosProvider.GetMouseDirection(_transform.position);
-        _charRotation.Rotate(mouseDirection);
+        Vector3 mouseDirection = _mousePosProvider.GetMouseDirection(_playerCenterTransform.position);
+        _charRotation.RotateBodyPart(mouseDirection, EPlayerBodyPart.torso);
         return mouseDirection;
     }
 
@@ -69,9 +69,14 @@ public class BasicAttack : MonoBehaviour
     {
         while (_isAttacking)
         {
-            GetMouseDirection();
-            yield return StartCoroutine(_meleeAttack.PerformAttack(_meleeData));
             yield return new WaitForSeconds(_meleeData.AttackCooldown);
+            GetMouseDirection();
+            _meleeAttack.PerformAttack(_meleeData);
+            while (_meleeAttack.IsAttacking)
+            {
+                yield return null;
+            }
+            //yield return StartCoroutine(_meleeAttack.Attack(_meleeData, test));
         }
     }
 
@@ -79,18 +84,18 @@ public class BasicAttack : MonoBehaviour
     {
         while (_isAttacking)
         {
+            yield return new WaitForSeconds(_rangedData.AttackCooldown);
             _rangedData.TargetDirection = GetMouseDirection();
             yield return StartCoroutine(_rangedAttack.PerformAttack(_rangedData));
-            yield return new WaitForSeconds(_rangedData.AttackCooldown);
         }
     }
 
     private void Awake()
     {
-        if (_transform == null)
+        if (_playerCenterTransform == null)
         {
-            _transform = transform;
-            Debug.LogWarning($"No character transform specified on basic attack of {gameObject.name}. Using base transform {_transform}");
+            _playerCenterTransform = transform;
+            Debug.LogWarning($"No character transform specified on basic attack of {gameObject.name}. Using base transform {_playerCenterTransform.gameObject.name}");
         }
     }
 }

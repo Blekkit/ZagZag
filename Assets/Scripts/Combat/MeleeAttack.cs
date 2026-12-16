@@ -12,6 +12,8 @@ public class MeleeAttack : MonoBehaviour
 
     public bool CanAttack { get; private set; } = true;
 
+    public bool IsAttacking { get; private set; }
+
     public void CancelAttack()
     {
         StopAllCoroutines();
@@ -21,7 +23,13 @@ public class MeleeAttack : MonoBehaviour
         CanAttack = true;
     }
 
-    public IEnumerator PerformAttack(MeleeAttackData data)
+    public void PerformAttack(MeleeAttackData data)
+    {
+        IsAttacking = true;
+        StartCoroutine(Attack(data));
+    }
+
+    public IEnumerator Attack(MeleeAttackData data)
     {
         AttackHitbox currentHitbox;
         switch(data.HitboxShape)
@@ -50,7 +58,24 @@ public class MeleeAttack : MonoBehaviour
         //attack active step        DAMAGE STEP
         currentHitbox.gameObject.SetActive(true);
         OnAttackSwing?.Invoke();
-        yield return new WaitForSeconds(data.ActiveTime);
+
+        //moving active hitbox
+        if (data.DoesUpdateHitboxPosition)
+        {
+            float elapsedTime = 0f;
+            while (elapsedTime < data.ActiveTime)
+            {
+                _hitboxParent.localPosition = data.AttackPositionOffset;
+                _hitboxParent.rotation = Quaternion.Euler(data.HitboxRotation);
+                elapsedTime += Time.deltaTime;
+                yield return null;
+            }
+        }
+        //stationary active hitbox
+        else
+        {
+            yield return new WaitForSeconds(data.ActiveTime);
+        }
         
         //attack cooldown step
         currentHitbox.gameObject.SetActive(false);
@@ -58,6 +83,10 @@ public class MeleeAttack : MonoBehaviour
         
         //after attack finished
         CanAttack = true;
+        IsAttacking = false;
         _hitboxParent.localPosition = Vector3.zero;
+        _hitboxParent.localRotation = Quaternion.identity;
     }
+
+
 }

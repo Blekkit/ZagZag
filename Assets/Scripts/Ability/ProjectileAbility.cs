@@ -1,8 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ProjectileAbility : UsableAbility
 {
@@ -17,33 +14,30 @@ public class ProjectileAbility : UsableAbility
     [Header("References")]
     [SerializeField] private Transform _shootOrigin;
     [SerializeField] private RangedAttack _rangedAttack;
-    //[SerializeField] private ProjectileFiring _firing;
     [SerializeField] private MeleeAttack _meleeAttack;
 
     private Vector3 _targetPosition;
 
     public override IEnumerator UseAbility(Vector3 targetPosition)
     {
-        _isUsingAbility = true;
         _targetPosition = targetPosition;
 
-        //melee windup
-        if (!_hasMeleeHitbox)
+        //fire immediately
+        if (!_hasMeleeHitbox || !_doesFireOnMeleeSwing)
         {
             StartCoroutine(FireProjectilesOverTime());
         }
+        //fire on melee swing
         else
         {
-            if (!_doesFireOnMeleeSwing)
-            {
-                StartCoroutine(FireProjectilesOverTime());
-            }
-            else
-            {
-                _meleeAttack.OnAttackSwing.AddListener(FireProjectiles);
-            }
+            _meleeAttack.OnAttackSwing.AddListener(FireProjectiles);
 
-            yield return StartCoroutine(_meleeAttack.PerformAttack(_meleeAttackData));
+            _meleeAttack.PerformAttack(_meleeAttackData);
+            while (_meleeAttack.IsAttacking)
+            {
+                yield return null;
+            }
+            //yield return StartCoroutine(_meleeAttack.Attack(_meleeAttackData));
 
             if (_meleeAttack.OnAttackSwing != null)
             {
@@ -51,7 +45,6 @@ public class ProjectileAbility : UsableAbility
             }
         }
 
-        _isUsingAbility = false;
         yield return null;
     }
 
@@ -60,7 +53,10 @@ public class ProjectileAbility : UsableAbility
         for (int i = 0; i < _rangedData.ProjectileAmount; i++)
         {
             Vector3 direction = _targetPosition - _shootOrigin.position;
-            _rangedData.TargetDirection = direction.normalized;
+            _rangedData.TargetDirection = direction;
+            //direction.Normalize();
+            //Vector2 dir = new Vector2(direction.x, direction.z);
+            //_rangedData.ProjectileData.FireDirection = dir;
             StartCoroutine(_rangedAttack.PerformAttack(_rangedData));
         }
     }
@@ -70,7 +66,11 @@ public class ProjectileAbility : UsableAbility
         for (int i = 0; i < _rangedData.ProjectileAmount; i++)
         {
             Vector3 direction = _targetPosition - _shootOrigin.position;
-            direction.Normalize();
+            _rangedData.TargetDirection = direction;
+            //direction.Normalize();
+            //Vector2 dir = new Vector2(direction.x, direction.z);
+            //_rangedData.ProjectileData.FireDirection = dir;
+            //Debug.Log($"Firing projectile {i + 1}/{_rangedData.ProjectileAmount} towards {dir}");
             StartCoroutine(_rangedAttack.PerformAttack(_rangedData));
             yield return new WaitForSeconds(_rangedData.DelayBetweenShots);
         }
