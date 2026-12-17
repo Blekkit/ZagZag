@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class EnemyBehavior : PoolableObject
 {
-    //[SerializeField] private float _moveSpeed = 2f;
     [SerializeField] private int _contactDamage = 1;
     [SerializeField] private Move _enemyMove;
 
@@ -25,17 +24,6 @@ public class EnemyBehavior : PoolableObject
         return direction;
     }
 
-    //private void Awake()
-    //{
-    //    if (_playerTransform == null)
-    //    {
-    //        GameObject player = GameObject.FindGameObjectWithTag("Player");
-    //        if (player != null)
-    //        {
-    //            _playerTransform = player.transform;
-    //        }
-    //    }
-    //}
 
     private void Update()
     {
@@ -46,10 +34,10 @@ public class EnemyBehavior : PoolableObject
 
     private void OnCollisionStay(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent<PlayerHealth>(out PlayerHealth pHealth))
+        if (collision.gameObject.TryGetComponent<EntityHealth>(out EntityHealth pHealth))
         {
             if (pHealth.CanBeDamaged)
-                pHealth.TakeDamage(_contactDamage);
+                pHealth.TakeDamage(_contactDamage, true);
         } 
     }
 }

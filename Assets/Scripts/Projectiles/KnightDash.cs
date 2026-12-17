@@ -15,12 +15,12 @@ public class KnightDash : UsableAbility
     //[SerializeField] private float _chargeMoveSpeed = 0.1f;
 
     [Header("Dash Settings")]
-    [SerializeField] private float _windupTime;
-    [SerializeField] private float _dashSpeed;
-    [SerializeField] private float _cooldownTime;
-    [SerializeField] private EHitboxShape _hitboxShape = EHitboxShape.square;
-    [SerializeField] private Vector3 _hitboxPositionOffset = Vector3.zero;
-    [SerializeField] private float _knockback;
+    //[SerializeField] private float _windupTime;
+    //[SerializeField] private float _dashSpeed;
+    //[SerializeField] private float _cooldownTime;
+    //[SerializeField] private EHitboxShape _hitboxShape = EHitboxShape.square;
+    //[SerializeField] private Vector3 _hitboxPositionOffset = Vector3.zero;
+    //[SerializeField] private float _knockback;
     [SerializeField] private MeleeAttackData _attackData;
 
     [Header("References")]
@@ -29,7 +29,7 @@ public class KnightDash : UsableAbility
     [SerializeField] private MeleeAttack _attack;
     [SerializeField] private Scating _characterScating;
     [SerializeField] private CharacterRotation _rotation;
-
+    [SerializeField] private EntityHealth _playerHealth;
 
     public override IEnumerator UseAbility(Vector3 targetPosition)
     {
@@ -71,16 +71,8 @@ public class KnightDash : UsableAbility
         _attack.PerformAttack(_attackData);
         _hitboxIndicator.SetActive(false);
         _characterScating.PerformScate(_dashScateData);
-        yield return new WaitForSeconds(_dashScateData.ScateTime);
+        _playerHealth.MakeInvulnerable(activeTime);
+        yield return new WaitForSeconds(activeTime);
         _characterScating.StartScateLoop();
     }
-
-    //private void Awake()
-    //{
-    //    _attackData = new MeleeAttackData();
-    //    _attackData.HitboxShape = _hitboxShape;
-    //    _attackData.WindupTime = _windupTime;
-    //    _attackData.WinddownTime = _cooldownTime;
-    //    _attackData.AttackPositionOffset = _hitboxPositionOffset;
-    //}
 }

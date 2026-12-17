@@ -77,9 +77,9 @@ public abstract class ProjectileBase : PoolableObject
         }
 
         //damage
-        if (collider.gameObject.TryGetComponent<Health>(out Health targetHealth))
+        if (collider.gameObject.TryGetComponent<EntityHealth>(out EntityHealth targetHealth))
         {
-            targetHealth.TakeDamage(_projectileData.Damage);
+            targetHealth.TakeDamage(_projectileData.Damage, true);
 
             OnTargetHit();
 

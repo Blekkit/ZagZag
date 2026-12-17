@@ -71,9 +71,9 @@ public abstract class Projectile : PoolableObject
 
     private void OnTriggerEnter(Collider collider)
     {
-        if (collider.gameObject.TryGetComponent<Health>(out Health targetHealth))
+        if (collider.gameObject.TryGetComponent<EntityHealth>(out EntityHealth targetHealth))
         {
-            targetHealth.TakeDamage(_damage);
+            targetHealth.TakeDamage(_damage, true);
 
             if (PierceAmount <= 0)
             {

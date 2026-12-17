@@ -339,7 +339,7 @@ GameObject:
   - component: {fileID: 59497901}
   - component: {fileID: 59497900}
   m_Layer: 7
-  m_Name: Jester_SquareHitbox
+  m_Name: Jester_Hitbox_Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -372,9 +372,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1805123961}
+  _owningObject: {fileID: 0}
 --- !u!23 &59497901
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -633,6 +632,7 @@ MonoBehaviour:
   _players:
   - {fileID: 1805123960}
   - {fileID: 1350147113}
+  - {fileID: 1514565502}
   _enemySpawner: {fileID: 866617361}
   _followCamera: {fileID: 699198802}
   _menuManager: {fileID: 119303693}
@@ -650,7 +650,7 @@ GameObject:
   - component: {fileID: 108616052}
   - component: {fileID: 108616055}
   m_Layer: 7
-  m_Name: Jester_CircleHitbox
+  m_Name: Jester_Hitbox_Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -665,7 +665,7 @@ Transform:
   m_GameObject: {fileID: 108616050}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.50000006, z: 1}
+  m_LocalPosition: {x: 0, y: 0.5000001, z: 1}
   m_LocalScale: {x: 0.3, y: 0.3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -740,9 +740,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1805123961}
+  _owningObject: {fileID: 0}
 --- !u!64 &108616056
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -993,6 +992,128 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &139445054
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 139445055}
+  - component: {fileID: 139445057}
+  - component: {fileID: 139445056}
+  m_Layer: 9
+  m_Name: Bard_Indicator_MeleeSquare
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &139445055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139445054}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1987868059}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &139445056
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139445054}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ef0431ecb6c893b4e80f1215902e6ae5, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &139445057
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139445054}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &145631139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 145631140}
+  m_Layer: 0
+  m_Name: Bard_Legs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &145631140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 145631139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2129547915}
+  m_Father: {fileID: 1514565503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &162192287
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,6 +1145,134 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1017817795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &174268439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 174268440}
+  - component: {fileID: 174268444}
+  - component: {fileID: 174268443}
+  - component: {fileID: 174268442}
+  - component: {fileID: 174268441}
+  m_Layer: 9
+  m_Name: Bard_Hitbox_MeleeCircle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &174268440
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174268439}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1987868059}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &174268441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174268439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
+  _knockbackOriginPoint: {fileID: 1514565503}
+  _owningObject: {fileID: 0}
+--- !u!64 &174268442
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174268439}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
+--- !u!23 &174268443
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174268439}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 001400376edd0514a89d41d410324c2a, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &174268444
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174268439}
+  m_Mesh: {fileID: 8012563891942627399, guid: d91b6ad1797750f45b83a522e5e0d528, type: 3}
 --- !u!1 &181498086
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,6 +1410,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 181498086}
   m_CullTransparentMesh: 1
+--- !u!1 &184262658
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 184262659}
+  m_Layer: 0
+  m_Name: Bard_ShootOrigin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &184262659
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 184262658}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1514565503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &223299012
 GameObject:
   m_ObjectHideFlags: 0
@@ -3481,6 +3761,7 @@ Transform:
   m_Children:
   - {fileID: 1805123961}
   - {fileID: 1350147114}
+  - {fileID: 1514565503}
   - {fileID: 281050785}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -3990,6 +4271,96 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &643068778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 643068779}
+  - component: {fileID: 643068781}
+  - component: {fileID: 643068780}
+  m_Layer: 9
+  m_Name: Bard_Indicator_MeleeCircle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &643068779
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643068778}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1987868059}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!23 &643068780
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643068778}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: ef0431ecb6c893b4e80f1215902e6ae5, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &643068781
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643068778}
+  m_Mesh: {fileID: 8012563891942627399, guid: d91b6ad1797750f45b83a522e5e0d528, type: 3}
 --- !u!1 &647193885
 GameObject:
   m_ObjectHideFlags: 0
@@ -4185,9 +4556,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1350147114}
+  _owningObject: {fileID: 0}
 --- !u!1 &689225669
 GameObject:
   m_ObjectHideFlags: 0
@@ -5328,9 +5698,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1350147114}
+  _owningObject: {fileID: 0}
 --- !u!23 &842635072
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6079,14 +6448,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 984459335}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1350147114}
+  _owningObject: {fileID: 0}
 --- !u!23 &984459338
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6161,7 +6529,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
@@ -6518,7 +6886,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
@@ -6530,14 +6898,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058825092}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
-  _damage: 1
-  _knockbackForce: 1
   _knockbackOriginPoint: {fileID: 1350147114}
+  _owningObject: {fileID: 0}
 --- !u!23 &1058825096
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7352,7 +7719,7 @@ GameObject:
   - component: {fileID: 1154962658}
   - component: {fileID: 1154962657}
   m_Layer: 7
-  m_Name: Jester_CircleIndicator
+  m_Name: Jester_Indicator_Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8494,6 +8861,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1306483169}
   m_CullTransparentMesh: 1
+--- !u!1 &1322716216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1322716217}
+  m_Layer: 0
+  m_Name: Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1322716217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322716216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1599857397}
+  m_Father: {fileID: 1810316204}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1333321787 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3057194824697141932, guid: d91b6ad1797750f45b83a522e5e0d528, type: 3}
@@ -8775,15 +9174,14 @@ GameObject:
   - component: {fileID: 1350147132}
   - component: {fileID: 1350147116}
   - component: {fileID: 1350147115}
-  - component: {fileID: 1350147124}
-  - component: {fileID: 1350147126}
-  - component: {fileID: 1350147123}
+  - component: {fileID: 1350147134}
   - component: {fileID: 1350147130}
   - component: {fileID: 1350147129}
   - component: {fileID: 1350147128}
+  - component: {fileID: 1350147124}
+  - component: {fileID: 1350147123}
   - component: {fileID: 1350147131}
-  - component: {fileID: 1350147134}
-  - component: {fileID: 1350147133}
+  - component: {fileID: 1350147126}
   m_Layer: 7
   m_Name: '- Player_Knight_Object -'
   m_TagString: Player
@@ -8800,7 +9198,7 @@ Transform:
   m_GameObject: {fileID: 1350147113}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15.45, y: 0.92, z: -4.05}
+  m_LocalPosition: {x: -15.45, y: 1, z: -4.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8821,11 +9219,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e12b8be0866fbd34092a721841d8739a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  _playerHealth: {fileID: 11400000, guid: 199dd467e2b8df14b95c89d2399e1e92, type: 2}
-  _gameOverCanvas: {fileID: 601223334}
-  _pauseManager: {fileID: 1684291582}
+  _entityHealth: {fileID: 11400000, guid: 199dd467e2b8df14b95c89d2399e1e92, type: 2}
+  _menuManager: {fileID: 119303693}
+  _playerScore: {fileID: 11400000, guid: f1cb6a3b155ff104a94596fb72899e74, type: 2}
+  _isEnemy: 0
   _maxHealth: 20
-  _invulnTime: 0.5
+  _invulnTime: 0.25
+  _enemyScoreAmount: 10
 --- !u!114 &1350147116
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8930,7 +9330,7 @@ MonoBehaviour:
         EffectType: 0
         EffectDuration: 0
         EffectStrength: 0
-        EffectTickRate: 0
+        EffectTickDelay: 0
         ScateData:
           ScateTime: 0
           ScateSpeed: 0
@@ -8948,6 +9348,17 @@ MonoBehaviour:
   _doesFireOnMeleeSwing: 1
   _meleeAttackData:
     Damage: 1
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 3, y: 3}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -9000,6 +9411,17 @@ MonoBehaviour:
   _meleeAttack: {fileID: 1350147129}
   _attackData:
     Damage: 1
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 2, y: 4}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -9058,6 +9480,17 @@ MonoBehaviour:
   _hasMeleeAttack: 1
   _meleeData:
     Damage: 1
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 2.5, y: 2.5}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -9081,7 +9514,7 @@ MonoBehaviour:
         EffectType: 0
         EffectDuration: 0
         EffectStrength: 0
-        EffectTickRate: 0
+        EffectTickDelay: 0
         ScateData:
           ScateTime: 0
           ScateSpeed: 0
@@ -9129,17 +9562,34 @@ MonoBehaviour:
   _minLength: 2
   _maxLength: 5
   _chargingTime: 2
-  _windupTime: 0.1
-  _dashSpeed: 8
-  _cooldownTime: 0.1
-  _hitboxShape: 0
-  _hitboxPositionOffset: {x: 0, y: 0, z: 0}
-  _knockback: 3
+  _attackData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 0, y: 0}
+    HitboxShape: 0
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0
+    WinddownTime: 0
+    AttackCooldown: 0
   _hitboxIndicator: {fileID: 984459335}
   _indicatorParent: {fileID: 1824365409}
   _attack: {fileID: 1350147129}
   _characterScating: {fileID: 1350147132}
   _rotation: {fileID: 1350147116}
+  _playerHealth: {fileID: 1350147115}
 --- !u!114 &1350147132
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9162,21 +9612,6 @@ MonoBehaviour:
     SpeedLossRate: 0.5
   _timeBetweenScates: 0.2
   _rotationAngleRounding: 0.1
---- !u!114 &1350147133
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1350147113}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d5f18eac0bcf0e49be0573f27f2a890, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 3
-  _isEnemy: 0
-  _playerScore: {fileID: 11400000, guid: f1cb6a3b155ff104a94596fb72899e74, type: 2}
 --- !u!114 &1350147134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9191,8 +9626,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectManager
   _entityMovement: {fileID: 1350147117}
   _entitiyScating: {fileID: 1350147132}
-  _entityHealth: {fileID: 1350147133}
+  _entityHealth: {fileID: 1350147115}
+  _poisonDetonationAttack: {fileID: 1350147129}
   _entityMinSlowedSpeed: 0.1
+  _maxPoisonStacks: 5
+  _poisonDetonationData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 2
+      EffectDuration: 10
+      EffectStrength: 1
+      EffectTickDelay: 2
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 2, y: 2}
+    HitboxShape: 1
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0.2
+    WinddownTime: 0
+    AttackCooldown: 0
+  _poisonDetonationKillSpreadStackAmount: 3
 --- !u!1 &1375559770
 GameObject:
   m_ObjectHideFlags: 0
@@ -9796,6 +10256,537 @@ Transform:
   m_Children: []
   m_Father: {fileID: 434139683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1514565502
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1514565503}
+  - component: {fileID: 1514565513}
+  - component: {fileID: 1514565512}
+  - component: {fileID: 1514565511}
+  - component: {fileID: 1514565514}
+  - component: {fileID: 1514565510}
+  - component: {fileID: 1514565509}
+  - component: {fileID: 1514565504}
+  - component: {fileID: 1514565507}
+  - component: {fileID: 1514565506}
+  - component: {fileID: 1514565505}
+  - component: {fileID: 1514565508}
+  - component: {fileID: 1514565515}
+  - component: {fileID: 1514565517}
+  - component: {fileID: 1514565516}
+  m_Layer: 0
+  m_Name: '- Player_Bard_Object -'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1514565503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15, y: 1, z: 4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 145631140}
+  - {fileID: 1810316204}
+  - {fileID: 1883945955}
+  - {fileID: 184262659}
+  m_Father: {fileID: 598873765}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1514565504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6fd35cea5fd03c44ba44eb413cb1f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectManager
+  _entityMovement: {fileID: 1514565511}
+  _entitiyScating: {fileID: 1514565514}
+  _entityHealth: {fileID: 1514565509}
+  _poisonDetonationAttack: {fileID: 1514565506}
+  _entityMinSlowedSpeed: 0.1
+  _maxPoisonStacks: 5
+  _poisonDetonationData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 2
+      EffectDuration: 10
+      EffectStrength: 1
+      EffectTickDelay: 2
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 2, y: 2}
+    HitboxShape: 1
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0.2
+    WinddownTime: 0
+    AttackCooldown: 0
+  _poisonDetonationKillSpreadStackAmount: 3
+--- !u!114 &1514565505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193523088b3c35d42802ae71065e661e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedAttack
+  _projectilePool: {fileID: 1883945956}
+  _shootOrigin: {fileID: 184262659}
+--- !u!114 &1514565506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2522950689851d4594c9ac074666936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeAttack
+  OnAttackSwing:
+    m_PersistentCalls:
+      m_Calls: []
+  _squareAttackHitbox: {fileID: 1573878507}
+  _circleAttackHitbox: {fileID: 174268441}
+  _hitboxParent: {fileID: 1987868059}
+--- !u!114 &1514565507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03e27ac144590e345b7aa6cc78b97ac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
+  _hasMeleeAttack: 0
+  _meleeData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 0, y: 0}
+    HitboxShape: 0
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0
+    WinddownTime: 0
+    AttackCooldown: 0
+  _meleeAttack: {fileID: 1514565506}
+  _hasRangedAttack: 1
+  _rangedData:
+    ProjectileData:
+      Damage: 1
+      PierceAmount: 0
+      Speed: 5
+      LifeTime: 10
+      Scale: {x: 1, y: 1, z: 1}
+      FireDirection: {x: 0, y: 0}
+      EffectData:
+        EffectType: 2
+        EffectDuration: 10
+        EffectStrength: 1
+        EffectTickDelay: 2
+        ScateData:
+          ScateTime: 0
+          ScateSpeed: 0
+          TurnAngle: 0
+          SpeedLossRate: 0
+    ProjectileTypeID: 0
+    ProjectileAmount: 1
+    DelayBetweenShots: 2
+    ProjectileSpreadAngle: 0
+    MinProjectileSpeed: 5
+    MaxProjectileSpeed: 5
+    TargetDirection: {x: 0, y: 0, z: 0}
+    AttackCooldown: 0.1
+  _rangedAttack: {fileID: 1514565505}
+  _mousePosProvider: {fileID: 235964735}
+  _charRotation: {fileID: 1514565510}
+  _playerCenterTransform: {fileID: 1514565503}
+--- !u!114 &1514565508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6b6278d4823e2e4c828719339eebee3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AbilityUse
+  _mousePositionProvider: {fileID: 235964735}
+  _basicAttack: {fileID: 1514565507}
+  _rotation: {fileID: 1514565510}
+  _abilities:
+  - {fileID: 1514565515}
+  - {fileID: 1514565517}
+  - {fileID: 1514565516}
+  _ability1Timer: {fileID: 11400000, guid: cbd26af2a05fa784ebd0f9c1a6db4028, type: 2}
+  _ability2Timer: {fileID: 11400000, guid: 169b014b5ecbe574db37b0c9a3492a48, type: 2}
+  _ability3Timer: {fileID: 11400000, guid: c1982418281c7fc46bc558f902d408f0, type: 2}
+--- !u!114 &1514565509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e12b8be0866fbd34092a721841d8739a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityHealth
+  _entityHealth: {fileID: 11400000, guid: 199dd467e2b8df14b95c89d2399e1e92, type: 2}
+  _menuManager: {fileID: 119303693}
+  _playerScore: {fileID: 11400000, guid: f1cb6a3b155ff104a94596fb72899e74, type: 2}
+  _isEnemy: 0
+  _maxHealth: 10
+  _invulnTime: 0.3
+  _enemyScoreAmount: 10
+--- !u!114 &1514565510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f29b122208f1e4449bcb43c48578885, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterRotation
+  _torsoTransform: {fileID: 1810316204}
+  _legsTransform: {fileID: 145631140}
+  _weaponTransform: {fileID: 1987868059}
+--- !u!114 &1514565511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aaa7c8466cc048548a181d00612bc895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Move
+  _baseMoveSpeed: 5
+  _playerRB: {fileID: 1514565513}
+  _charRotation: {fileID: 1514565510}
+--- !u!65 &1514565512
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 2.75, z: 0.6}
+  m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!54 &1514565513
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
+--- !u!114 &1514565514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913d9508919c764ea5ca898ccc362c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scating
+  _charRotation: {fileID: 1514565510}
+  _playerRB: {fileID: 1514565513}
+  _isUsingScateMovement: 0
+  _scateData:
+    ScateTime: 0
+    ScateSpeed: 0
+    TurnAngle: 0
+    SpeedLossRate: 0
+  _timeBetweenScates: 0
+  _rotationAngleRounding: 0.1
+--- !u!114 &1514565515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcdd53b315962704281651b1fc8724c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileAbility
+  AbilityName: Toxic Syrringe
+  AbilityCooldown: 5
+  _rangedData:
+    ProjectileData:
+      Damage: 1
+      PierceAmount: 2
+      Speed: 20
+      LifeTime: 3
+      Scale: {x: 1, y: 1, z: 1}
+      FireDirection: {x: 0, y: 0}
+      EffectData:
+        EffectType: 2
+        EffectDuration: 10
+        EffectStrength: 1
+        EffectTickDelay: 2
+        ScateData:
+          ScateTime: 0
+          ScateSpeed: 0
+          TurnAngle: 0
+          SpeedLossRate: 0
+    ProjectileTypeID: 1
+    ProjectileAmount: 1
+    DelayBetweenShots: 0
+    ProjectileSpreadAngle: 0
+    MinProjectileSpeed: 20
+    MaxProjectileSpeed: 20
+    TargetDirection: {x: 0, y: 0, z: 0}
+    AttackCooldown: 0
+  _hasMeleeHitbox: 0
+  _doesFireOnMeleeSwing: 0
+  _meleeAttackData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 0, y: 0}
+    HitboxShape: 0
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0
+    WinddownTime: 0
+    AttackCooldown: 0
+  _shootOrigin: {fileID: 184262659}
+  _rangedAttack: {fileID: 1514565505}
+  _meleeAttack: {fileID: 1514565506}
+--- !u!114 &1514565516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcdd53b315962704281651b1fc8724c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileAbility
+  AbilityName: Grand Finale
+  AbilityCooldown: 10
+  _rangedData:
+    ProjectileData:
+      Damage: 1
+      PierceAmount: 9999
+      Speed: 3
+      LifeTime: 15
+      Scale: {x: 0, y: 0, z: 0}
+      FireDirection: {x: 0, y: 0}
+      EffectData:
+        EffectType: 2
+        EffectDuration: 0
+        EffectStrength: 0
+        EffectTickDelay: 0
+        ScateData:
+          ScateTime: 0
+          ScateSpeed: 0
+          TurnAngle: 0
+          SpeedLossRate: 0
+    ProjectileTypeID: 2
+    ProjectileAmount: 1
+    DelayBetweenShots: 0
+    ProjectileSpreadAngle: 0
+    MinProjectileSpeed: 3
+    MaxProjectileSpeed: 3
+    TargetDirection: {x: 0, y: 0, z: 0}
+    AttackCooldown: 0.1
+  _hasMeleeHitbox: 0
+  _doesFireOnMeleeSwing: 0
+  _meleeAttackData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 0, y: 0}
+    HitboxShape: 0
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0
+    WinddownTime: 0
+    AttackCooldown: 0
+  _shootOrigin: {fileID: 184262659}
+  _rangedAttack: {fileID: 1514565505}
+  _meleeAttack: {fileID: 1514565506}
+--- !u!114 &1514565517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514565502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcdd53b315962704281651b1fc8724c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileAbility
+  AbilityName: Stun Song
+  AbilityCooldown: 4
+  _rangedData:
+    ProjectileData:
+      Damage: 0
+      PierceAmount: 0
+      Speed: 0
+      LifeTime: 0
+      Scale: {x: 0, y: 0, z: 0}
+      FireDirection: {x: 0, y: 0}
+      EffectData:
+        EffectType: 0
+        EffectDuration: 0
+        EffectStrength: 0
+        EffectTickDelay: 0
+        ScateData:
+          ScateTime: 0
+          ScateSpeed: 0
+          TurnAngle: 0
+          SpeedLossRate: 0
+    ProjectileTypeID: 0
+    ProjectileAmount: 0
+    DelayBetweenShots: 0
+    ProjectileSpreadAngle: 0
+    MinProjectileSpeed: 0
+    MaxProjectileSpeed: 0
+    TargetDirection: {x: 0, y: 0, z: 0}
+    AttackCooldown: 0
+  _hasMeleeHitbox: 1
+  _doesFireOnMeleeSwing: 0
+  _meleeAttackData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 1
+      EffectDuration: 1
+      EffectStrength: 100
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 3, y: 3}
+    HitboxShape: 1
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0.1
+    ActiveTime: 2
+    WinddownTime: 0.1
+    AttackCooldown: 0
+  _shootOrigin: {fileID: 184262659}
+  _rangedAttack: {fileID: 1514565505}
+  _meleeAttack: {fileID: 1514565506}
 --- !u!1 &1541945512
 GameObject:
   m_ObjectHideFlags: 0
@@ -9946,7 +10937,7 @@ GameObject:
   - component: {fileID: 1556123233}
   - component: {fileID: 1556123232}
   m_Layer: 7
-  m_Name: Jester_SquareIndicator
+  m_Name: Jester_Indicator_Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10239,7 +11230,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
+  m_Interactable: 1
   m_TargetGraphic: {fileID: 1569602832}
   m_OnClick:
     m_PersistentCalls:
@@ -10294,6 +11285,223 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1569602829}
   m_CullTransparentMesh: 1
+--- !u!1 &1573878505
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1573878506}
+  - component: {fileID: 1573878510}
+  - component: {fileID: 1573878509}
+  - component: {fileID: 1573878508}
+  - component: {fileID: 1573878507}
+  m_Layer: 9
+  m_Name: Bard_Hitbox_MeleeSquare
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1573878506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573878505}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1987868059}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1573878507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573878505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07ff80d7234fd794496fd16bc060adfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
+  _knockbackOriginPoint: {fileID: 1514565503}
+  _owningObject: {fileID: 0}
+--- !u!65 &1573878508
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573878505}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &1573878509
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573878505}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 001400376edd0514a89d41d410324c2a, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1573878510
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1573878505}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1599857396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1599857397}
+  - component: {fileID: 1599857399}
+  - component: {fileID: 1599857398}
+  m_Layer: 0
+  m_Name: Bard_Visor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1599857397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599857396}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.54, z: 0.4}
+  m_LocalScale: {x: 0.7, y: 0.2, z: 0.3}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1322716217}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1599857398
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599857396}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -479517035161262051, guid: 0c01ef0567196954aa7e99ceb6acee58, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1599857399
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599857396}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1607216754
 GameObject:
   m_ObjectHideFlags: 0
@@ -10778,7 +11986,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1697827942}
   m_Layer: 7
-  m_Name: spin_Placeholder
+  m_Name: Knight_SpinPosPlaceholder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11449,18 +12657,17 @@ GameObject:
   - component: {fileID: 1805123964}
   - component: {fileID: 1805123963}
   - component: {fileID: 1805123962}
+  - component: {fileID: 1805123977}
   - component: {fileID: 1805123966}
   - component: {fileID: 1805123967}
+  - component: {fileID: 1805123976}
   - component: {fileID: 1805123969}
-  - component: {fileID: 1805123968}
   - component: {fileID: 1805123970}
+  - component: {fileID: 1805123968}
   - component: {fileID: 1805123972}
-  - component: {fileID: 1805123971}
   - component: {fileID: 1805123974}
   - component: {fileID: 1805123973}
-  - component: {fileID: 1805123976}
-  - component: {fileID: 1805123975}
-  - component: {fileID: 1805123977}
+  - component: {fileID: 1805123971}
   m_Layer: 7
   m_Name: '- Player_Jester_Object -'
   m_TagString: Player
@@ -11477,7 +12684,7 @@ Transform:
   m_GameObject: {fileID: 1805123960}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.64, y: 0.92, z: 1.01}
+  m_LocalPosition: {x: -17.64, y: 1, z: 1.01}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11577,11 +12784,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e12b8be0866fbd34092a721841d8739a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  _playerHealth: {fileID: 11400000, guid: 199dd467e2b8df14b95c89d2399e1e92, type: 2}
-  _gameOverCanvas: {fileID: 601223334}
-  _pauseManager: {fileID: 1684291582}
+  _entityHealth: {fileID: 11400000, guid: 199dd467e2b8df14b95c89d2399e1e92, type: 2}
+  _menuManager: {fileID: 119303693}
+  _playerScore: {fileID: 11400000, guid: f1cb6a3b155ff104a94596fb72899e74, type: 2}
+  _isEnemy: 0
   _maxHealth: 10
-  _invulnTime: 0.5
+  _invulnTime: 0.25
+  _enemyScoreAmount: 10
 --- !u!114 &1805123968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11611,6 +12820,17 @@ MonoBehaviour:
   _hasMeleeAttack: 0
   _meleeData:
     Damage: 1
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 1, y: 1}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -11634,7 +12854,7 @@ MonoBehaviour:
         EffectType: 0
         EffectDuration: 0
         EffectStrength: 0
-        EffectTickRate: 0
+        EffectTickDelay: 0
         ScateData:
           ScateTime: 0
           ScateSpeed: 0
@@ -11747,7 +12967,7 @@ MonoBehaviour:
         EffectType: 3
         EffectDuration: 2
         EffectStrength: 1
-        EffectTickRate: 0
+        EffectTickDelay: 0
         ScateData:
           ScateTime: 2
           ScateSpeed: 5
@@ -11765,6 +12985,17 @@ MonoBehaviour:
   _doesFireOnMeleeSwing: 0
   _meleeAttackData:
     Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 0, y: 0}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -11803,7 +13034,7 @@ MonoBehaviour:
         EffectType: 1
         EffectDuration: 4
         EffectStrength: 3
-        EffectTickRate: 0
+        EffectTickDelay: 0
         ScateData:
           ScateTime: 0
           ScateSpeed: 0
@@ -11821,6 +13052,17 @@ MonoBehaviour:
   _doesFireOnMeleeSwing: 0
   _meleeAttackData:
     Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 0
+      EffectDuration: 0
+      EffectStrength: 0
+      EffectTickDelay: 0
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
     HitboxScale: {x: 0, y: 0}
     HitboxShape: 0
     AttackPositionOffset: {x: 0, y: 0, z: 0}
@@ -11833,21 +13075,6 @@ MonoBehaviour:
   _shootOrigin: {fileID: 466253531}
   _rangedAttack: {fileID: 1805123968}
   _meleeAttack: {fileID: 1805123970}
---- !u!114 &1805123975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1805123960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d5f18eac0bcf0e49be0573f27f2a890, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  _maxHealth: 10
-  _isEnemy: 0
-  _playerScore: {fileID: 11400000, guid: f1cb6a3b155ff104a94596fb72899e74, type: 2}
 --- !u!114 &1805123976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11862,8 +13089,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectManager
   _entityMovement: {fileID: 1805123962}
   _entitiyScating: {fileID: 1805123977}
-  _entityHealth: {fileID: 1805123975}
+  _entityHealth: {fileID: 1805123967}
+  _poisonDetonationAttack: {fileID: 1805123970}
   _entityMinSlowedSpeed: 0.1
+  _maxPoisonStacks: 5
+  _poisonDetonationData:
+    Damage: 0
+    KnockbackForce: 0
+    EffectData:
+      EffectType: 2
+      EffectDuration: 10
+      EffectStrength: 1
+      EffectTickDelay: 2
+      ScateData:
+        ScateTime: 0
+        ScateSpeed: 0
+        TurnAngle: 0
+        SpeedLossRate: 0
+    HitboxScale: {x: 2, y: 2}
+    HitboxShape: 1
+    AttackPositionOffset: {x: 0, y: 0, z: 0}
+    HitboxRotation: {x: 0, y: 0, z: 0}
+    DoesUpdateHitboxPosition: 0
+    WindupTime: 0
+    ActiveTime: 0.2
+    WinddownTime: 0
+    AttackCooldown: 0
+  _poisonDetonationKillSpreadStackAmount: 3
 --- !u!114 &1805123977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11886,6 +13138,39 @@ MonoBehaviour:
     SpeedLossRate: 0
   _timeBetweenScates: 0
   _rotationAngleRounding: 0.1
+--- !u!1 &1810316203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1810316204}
+  m_Layer: 0
+  m_Name: Bard_Torso
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1810316204
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810316203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1322716217}
+  - {fileID: 1987868059}
+  m_Father: {fileID: 1514565503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1824365408
 GameObject:
   m_ObjectHideFlags: 0
@@ -11896,7 +13181,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1824365409}
   m_Layer: 7
-  m_Name: Knight_Melee
+  m_Name: Knight_MeleeHitboxes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12407,6 +13692,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1876504767}
   m_CullTransparentMesh: 1
+--- !u!1 &1883945954
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1883945955}
+  - component: {fileID: 1883945956}
+  m_Layer: 0
+  m_Name: Bard_ProjectilePool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1883945955
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883945954}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1514565503}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1883945956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883945954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e38c4c12e7320f418d1fae04e76dc61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  _pooledObjects:
+  - {fileID: 7459649933573863829, guid: 6a7db915eb3f8b44390e199b70132475, type: 3}
+  - {fileID: 959065504493559741, guid: 4abfbb818a8a3b3469f0a1becacf9739, type: 3}
+  - {fileID: 7459649933573863829, guid: 6a7db915eb3f8b44390e199b70132475, type: 3}
+  _startingPoolSize: 10
+  _parentTransform: {fileID: 281050785}
 --- !u!1 &1933117989
 GameObject:
   m_ObjectHideFlags: 0
@@ -12833,6 +14168,41 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 1
   m_TargetDisplay: 0
+--- !u!1 &1987868058
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1987868059}
+  m_Layer: 0
+  m_Name: Bard_Melee_Hitboxes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1987868059
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987868058}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1573878506}
+  - {fileID: 174268440}
+  - {fileID: 139445055}
+  - {fileID: 643068779}
+  m_Father: {fileID: 1810316204}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2001093275
 GameObject:
   m_ObjectHideFlags: 0
@@ -13625,6 +14995,128 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2107118839}
   m_CullTransparentMesh: 1
+--- !u!1 &2124567528
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2124567529}
+  - component: {fileID: 2124567531}
+  - component: {fileID: 2124567530}
+  m_Layer: 0
+  m_Name: Capsule
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2124567529
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124567528}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.7, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2129547915}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &2124567530
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124567528}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 087014dfe74d21a4c8947d771bef06cd, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2124567531
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2124567528}
+  m_Mesh: {fileID: 4268571152313381195, guid: 0c01ef0567196954aa7e99ceb6acee58, type: 3}
+--- !u!1 &2129547914
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2129547915}
+  m_Layer: 0
+  m_Name: Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2129547915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129547914}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2124567529}
+  m_Father: {fileID: 145631140}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2131405302
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,35 +1,35 @@
-using UnityEngine;
+//using UnityEngine;
 
-public class Health : MonoBehaviour
-{
-    [SerializeField] int _maxHealth;
-    [SerializeField] bool _isEnemy;
-    [SerializeField] IntValue _playerScore;
+//public class Health : MonoBehaviour
+//{
+//    [SerializeField] int _maxHealth;
+//    [SerializeField] bool _isEnemy;
+//    [SerializeField] IntValue _playerScore;
 
-    private int _currentHealth;
+//    private int _currentHealth;
 
-    private void Start()
-    {
-        _currentHealth = _maxHealth;
-    }
+//    private void Start()
+//    {
+//        _currentHealth = _maxHealth;
+//    }
 
-    public void TakeDamage(int amount)
-    {
-        _currentHealth -= amount;
+//    public void TakeDamage(int amount)
+//    {
+//        _currentHealth -= amount;
 
-        if (_currentHealth <= 0)
-        {
-            Die();
-        }
-    }
+//        if (_currentHealth <= 0)
+//        {
+//            Die();
+//        }
+//    }
 
-    private void Die()
-    {
-        if (_isEnemy)
-        {
-            _playerScore.SetValue(_playerScore.Value + 10);
-        }
+//    private void Die()
+//    {
+//        if (_isEnemy)
+//        {
+//            _playerScore.SetValue(_playerScore.Value + 10);
+//        }
 
-        Destroy(gameObject);
-    }
-}
+//        Destroy(gameObject);
+//    }
+//}

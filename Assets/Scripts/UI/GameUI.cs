@@ -15,6 +15,7 @@ public class GameUI : MonoBehaviour
         UpdateScore();
         _playerScore.OnValueChanged.AddListener(OnScoreChanged);
 
+        _healthSlider.maxValue = _playerHealth.MaxValue;
         UpdateHealth();
         _playerHealth.OnValueChanged.AddListener(OnHealthChanged);
     }

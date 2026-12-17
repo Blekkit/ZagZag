@@ -7,17 +7,9 @@ public class Move : MonoBehaviour
     [Header("Movement Settings")]
     [SerializeField] private float _baseMoveSpeed = 5f;
 
-    [Header("Skating Settings")]
-    //[SerializeField] public bool _isUsingScateMovement = false;
-    //[SerializeField] private float _timeBetweenScates = 0.3f;
-    //[SerializeField] private float _rotationAngleRounding = 0.1f;
-    ///[SerializeField] private ScateData _scateData;
-
     [Header("References")]
     [SerializeField] private Rigidbody _playerRB;
     [SerializeField] private CharacterRotation _charRotation;
-
-    //public bool IsUsingScateMovement => _isUsingScateMovement;
 
     private Vector2 _moveInput;
     private float _currentMoveSpeed;
