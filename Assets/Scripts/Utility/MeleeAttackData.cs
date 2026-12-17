@@ -5,6 +5,8 @@ using UnityEngine;
 public class MeleeAttackData
 {
     public int Damage;
+    public float KnockbackForce;
+    public EffectData EffectData;
     public Vector2 HitboxScale;
     public EHitboxShape HitboxShape;
     public Vector3 AttackPositionOffset;

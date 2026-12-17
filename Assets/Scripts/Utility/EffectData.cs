@@ -10,7 +10,7 @@ public struct EffectData
     /// <summary>
     /// Specifies the interval, in seconds, at which effects are applied.
     /// </summary>
-    public float EffectTickRate;
+    public float EffectTickDelay;
     
     /// <summary>
     /// only fill if effect is scating

@@ -49,7 +49,7 @@ public class MeleeAttack : MonoBehaviour
 
         //attack windup step
         CanAttack = false;
-        currentHitbox.SetDamage(data.Damage);
+        currentHitbox.Initialise(data);
         _hitboxParent.localScale = new Vector3(data.HitboxScale.x, 1, data.HitboxScale.y);
        
         _hitboxParent.localPosition = data.AttackPositionOffset;
